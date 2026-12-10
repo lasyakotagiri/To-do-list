@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5f7"><title>Bloom — Your Daily Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="authView" class="auth-shell hidden">
+    <section class="auth-art"><div class="brand-mark">✿</div><p class="eyebrow">A little space for you</p><h1>Make room for<br><em>beautiful progress.</em></h1><p>One gentle step at a time. Your plans, your pace, your Bloom.</p><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-flower">✿</span></section>
+    <section class="auth-panel"><div class="auth-card"><a class="brand" href="/"> <span class="brand-icon">✿</span> bloom</a><div id="authContent"></div></div></section>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-icon">✿</span> bloom</a>
+      <p class="side-caption">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="today"><span>⌂</span> My day</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-link" data-view="weekly"><span>▥</span> Weekly insights</button>
+      </nav>
+      <div class="sidebar-note"><span>☁</span><strong>Little by little</strong><p>Small steps add up to big things. Keep blooming.</p></div>
+      <div class="profile-mini"><div class="avatar" id="avatar">B</div><div class="profile-mini-text"><strong id="sideName">Your name</strong><small>Personal planner</small></div><button id="logoutBtn" class="icon-button" title="Log out" aria-label="Log out">↪</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><button id="menuBtn" class="icon-button mobile-menu" aria-label="Open menu">☰</button><div><span class="eyebrow">YOUR PERSONAL SPACE</span><div class="top-date" id="topDate"></div></div><button id="profileBtn" class="avatar top-avatar" title="Profile settings">B</button></header>
+      <div class="content-wrap">
+        <section id="todayView" class="view">
+          <div class="welcome-row"><div><p class="eyebrow" id="greeting">A FRESH START</p><h1 id="welcomeTitle">Good morning!</h1><p class="subtle">A new day is a new chance to grow. 🌷</p></div><div class="date-pill" id="datePill"></div></div>
+          <div class="quote-card"><span class="quote-sparkle">✧</span><p id="quoteText">"Great things are done by a series of small things brought together."</p><small>— Vincent van Gogh</small></div>
+          <div class="stats-grid">
+            <article class="stat-card blush"><span class="stat-icon">✦</span><small>Total tasks</small><strong id="totalCount">0</strong><span class="stat-foot">On your list today</span></article>
+            <article class="stat-card lilac"><span class="stat-icon">♡</span><small>Completed</small><strong id="completedCount">0</strong><span class="stat-foot">Look at you go!</span></article>
+            <article class="stat-card blue"><span class="stat-icon">◷</span><small>Still to do</small><strong id="pendingCount">0</strong><span class="stat-foot">One step at a time</span></article>
+            <article class="stat-card mint"><span class="stat-icon">✿</span><small>Daily progress</small><strong id="progressCount">0%</strong><div class="mini-progress"><span id="miniProgress"></span></div></article>
+          </div>
+          <section class="focus-section">
+            <div class="section-heading"><div><p class="eyebrow">MAKE TODAY COUNT</p><h2>Today's focus</h2></div><button class="primary-button" id="addTaskBtn">＋ Add a task</button></div>
+            <div class="toolbar"><div class="date-switch"><button id="prevDay" class="icon-button">‹</button><button id="todayShortcut" class="date-label">Today</button><button id="nextDay" class="icon-button">›</button><input type="date" id="selectedDate" aria-label="Choose date"></div><div class="filters"><input id="searchInput" class="search-input" placeholder="⌕  Search tasks..." aria-label="Search tasks"><select id="statusFilter" aria-label="Filter status"><option value="all">All status</option><option value="pending">Pending</option><option value="completed">Completed</option></select><select id="priorityFilter" aria-label="Filter priority"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select><select id="categoryFilter" aria-label="Filter category"><option value="all">All categories</option><option>Work</option><option>Learning</option><option>Personal</option><option>Health</option><option>Shopping</option><option>Other</option></select><select id="sortFilter" aria-label="Sort tasks"><option value="default">Default order</option><option value="priority">Priority</option><option value="time">Due time</option></select></div></div>
+            <div class="task-list" id="pendingTasks"></div>
+            <div class="completed-heading"><button id="completedToggle" class="collapse-button"><span>⌄</span> Completed <b id="completedSectionCount">0</b></button></div>
+            <div class="task-list completed-list" id="completedTasks"></div>
+          </section>
+        </section>
+
+        <section id="calendarView" class="view hidden">
+          <div class="page-heading"><p class="eyebrow">PLAN AHEAD</p><h1>Your calendar</h1><p class="subtle">See your plans across the week and choose any day.</p></div>
+          <div class="panel calendar-panel"><div class="calendar-head"><button id="calPrev" class="icon-button">‹</button><h2 id="calendarMonth"></h2><button id="calNext" class="icon-button">›</button></div><div class="calendar-grid" id="calendarGrid"></div><div class="calendar-legend"><span><i class="legend-dot"></i> Has tasks</span><span><i class="legend-dot done-dot"></i> All complete</span></div></div>
+          <div class="panel week-strip-panel"><div class="section-heading"><div><p class="eyebrow">YOUR NEXT SEVEN DAYS</p><h2>Weekly overview</h2></div></div><div id="weekStrip" class="week-strip"></div></div>
+        </section>
+
+        <section id="weeklyView" class="view hidden">
+          <div class="page-heading"><p class="eyebrow">CELEBRATE YOUR PROGRESS</p><h1>Weekly insights</h1><p class="subtle">Every little win deserves to be noticed.</p></div>
+          <div class="insight-summary" id="weeklySummary"></div>
+          <div class="panel chart-panel"><div class="section-heading"><div><p class="eyebrow">WEEKLY RHYTHM</p><h2>Tasks completed each day</h2></div></div><div id="weeklyChart" class="bar-chart"></div></div>
+        </section>
+
+        <section id="profileView" class="view hidden">
+          <div class="page-heading"><p class="eyebrow">YOUR SPACE</p><h1>Profile & settings</h1><p class="subtle">A few details about your Bloom account.</p></div>
+          <div class="panel profile-panel"><div class="large-avatar" id="profileAvatar">B</div><h2 id="profileName"></h2><p id="profileEmail" class="subtle"></p><div class="profile-detail"><span>Account</span><strong>Personal planner</strong></div><div class="profile-detail"><span>Data storage</span><strong>Private SQLite database</strong></div><button id="profileLogout" class="secondary-button">Log out of Bloom</button></div>
+        </section>
+      </div>
+      <footer class="app-footer">Made with <span>♡</span> and a little bit of Bloom.</footer>
+    </main>
+  </div>
+
+  <div id="taskModal" class="modal-backdrop hidden"><div class="modal-card"><div class="modal-heading"><div><p class="eyebrow">A LITTLE STEP</p><h2 id="modalTitle">Add a task</h2></div><button id="closeModal" class="icon-button" aria-label="Close">×</button></div><form id="taskForm">
+    <label>Task title<input id="taskTitle" maxlength="120" required placeholder="What would you like to do?"></label>
+    <label>Description <span class="optional">Optional</span><textarea id="taskDescription" maxlength="1000" rows="3" placeholder="Add a little more detail..."></textarea></label>
+    <div class="form-row"><label>Date<input type="date" id="taskDate" required></label><label>Due time <span class="optional">Optional</span><input type="time" id="taskTime"></label></div>
+    <div class="form-row"><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label><label>Category<select id="taskCategory"><option>Personal</option><option>Work</option><option>Learning</option><option>Health</option><option>Shopping</option><option>Other</option></select></label></div>
+    <p id="formError" class="form-error"></p><div class="modal-actions"><button type="button" id="cancelTask" class="secondary-button">Cancel</button><button type="submit" class="primary-button" id="saveTaskBtn">Save task</button></div>
+  </form></div></div>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="/js/app.js"></script>
+</body></html>
